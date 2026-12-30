@@ -11,16 +11,16 @@
 					{{ props.doc.shift_type }}
 				</div>
 				<div class="text-xs font-normal text-gray-500">
-					<span>{{ props.doc.shift_dates || getDates(props.doc) }}</span>
+					<bdi>{{ props.doc.shift_dates || getDates(props.doc) }}</bdi>
 					<span v-if="props.doc.to_date">
 						<span class="whitespace-pre"> &middot; </span>
-						<span class="whitespace-nowrap">{{ __("{0}d", [props.doc.total_shift_days || getTotalDays(props.doc)]) }}</span>
+						<bdi class="whitespace-nowrap">{{ __("{0}d", [props.doc.total_shift_days || getTotalDays(props.doc)]) }}</bdi>
 					</span>
 				</div>
 			</div>
 		</template>
 		<template #right>
-			<Badge variant="outline" :theme="colorMap[status]" :label="status" size="md" />
+			<Badge variant="outline" :theme="colorMap[status]" :label="__(status)" size="md" />
 			<FeatherIcon name="chevron-right" class="h-5 w-5 text-gray-500" />
 		</template>
 	</ListItem>
